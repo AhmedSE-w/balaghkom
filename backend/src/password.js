@@ -8,4 +8,10 @@ const hashPassword = async (password) => {
   return `${salt}:${key.toString("hex")}`;
 };
 
-module.exports = {hashPassword};
+const checkPassword = async (password, passwordHash) => {
+  const [salt, savedKey] = passwordHash.split(":");
+  const key = await scrypt(password, salt, 64);
+  return crypto.timingSafeEqual(key, Buffer.from(savedKey, "hex"));
+};
+
+module.exports = {hashPassword, checkPassword};
