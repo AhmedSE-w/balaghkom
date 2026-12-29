@@ -1,0 +1,30 @@
+body {
+  background: #eef3f8;
+  color: #16283c;
+  font-family: system-ui;
+}
+form {
+  background: white;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 380px;
+  margin: 60px auto;
+  padding: 32px;
+  border-radius: 15px; 
+}
+input {
+  padding: 12px;
+  border-radius: 13px;
+  font-size: 16px;
+  border: 1px solid #b9c7d6;
+}
+button {
+  padding: 13px;
+  border-radius: 13px;
+  font-size: 16px;
+  border: none;
+  background: #1e4e8c;
+  color: white;
+  cursor: pointer;
+}
