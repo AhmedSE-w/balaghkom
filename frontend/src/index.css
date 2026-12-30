@@ -33,3 +33,9 @@ button {
   height: 300px;
   border-radius: 13px;
 }
+.quiet {
+  background: none;
+  color: #1e4e8c;
+  padding: 0;
+  align-self: flex-start;
+}

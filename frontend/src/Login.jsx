@@ -1,7 +1,8 @@
-import {Link} from "react-router";
+import {Link, useNavigate} from "react-router";
 import {useState} from "react";
 function Login() {
   const [message, setMessage] = useState("");
+  const navigate = useNavigate();
   const handleSubmit = async (event) => {
     event.preventDefault();
     const data = Object.fromEntries(new FormData(event.target));
@@ -10,6 +11,10 @@ function Login() {
       headers: {"Content-Type": "application/json"},
       body: JSON.stringify(data),
     });
+    if (res.ok) {
+      navigate("/report");
+      return;
+    }
     const result = await res.json();
     setMessage(result.error || result.message);
   };
