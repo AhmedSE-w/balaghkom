@@ -99,6 +99,9 @@ app.post("/reports", upload.single("photo"), requireLogin, (req, res) => {
   saveReport({text, lat, lng, photo: req.file.originalname, sentBy: req.user.phone});
   res.status(201).json({message: "report received"});
 })
+app.get("/health", (req, res) => {
+  res.json({status: "ok"});
+});
 app.use((err, req, res, next) => {
   if (err instanceof multer.MulterError) {
     return res.status(400).json({error: err.message});

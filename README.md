@@ -19,7 +19,7 @@ People can follow their report on our website until it is fixed.
 - Website: React
 
 ## Run it
-Backend: in `backend`, run `pnpm install`, then `node src/server.js`
+Backend: Open Docker Desktop, then run `docker compose up --build` in the main folder. To check it, open http://localhost:3000/health
 
 Website: in `frontend`, run `pnpm install`, then `pnpm dev`
 
