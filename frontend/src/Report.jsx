@@ -21,8 +21,7 @@ function Report() {
       <input name="photo" type="file" accept="image/*" required />
       <textarea name="text" placeholder="What is the problem?" required />
       <button type="button" onClick={askLocation}>Use my location</button>
-      {here && <ReportMap here={here} pin={pin} setPin={setPin} />}
-      {pin && <p>{pin.lat}, {pin.lng}</p>}
+      {here && <ReportMap here={here} pin={pin} setPin={setPin} setMessage={setMessage} />}
       <button>Send</button>
       <p>{message}</p>
     </form>
