@@ -13,11 +13,12 @@ form {
   padding: 32px;
   border-radius: 15px; 
 }
-input {
+input, textarea {
   padding: 12px;
   border-radius: 13px;
   font-size: 16px;
   border: 1px solid #b9c7d6;
+  font-family: inherit;
 }
 button {
   padding: 13px;
