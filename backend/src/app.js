@@ -1,6 +1,8 @@
 const express = require("express");
 const multer = require("multer");
+const ExifReader = require("exifreader");
 const {hashPassword, checkPassword} = require("./password");
+const {distanceInMeters} = require("./distance");
 const app = express();
 app.use(express.json());
 const users = [];
@@ -45,7 +47,8 @@ const saveReport = (report) => {
 }
 app.post("/reports", upload.single("photo"), (req, res) => {
   const {text, lat, lng} = req.body || {};
-  if (!req.file || !req.file.mimetype.startsWith("image/")) {
+  const isHeic = req.file && req.file.originalname.toLowerCase().endsWith(".heic");
+  if (!req.file || (!req.file.mimetype.startsWith("image/") && !isHeic)) {
     return res.status(400).json({error: "photo is required"});
   }
   if (!text || !text.trim()) {
@@ -55,6 +58,20 @@ app.post("/reports", upload.single("photo"), (req, res) => {
   const validLng = lng && Math.abs(Number(lng)) <= 180;
   if (!validLat || !validLng) {
     return res.status(400).json({error: "location is not valid"});
+  }
+  let tags;
+  try {
+    tags = ExifReader.load(req.file.buffer, {expanded: true});
+  } catch {
+    return res.status(400).json({error: "the photo is not valid"});
+  }
+  const photoPlace = tags.gps;
+  if (!photoPlace || !photoPlace.Latitude || !photoPlace.Longitude) {
+    return res.status(400).json({error: "the photo has no location"});
+  }
+  const distance = distanceInMeters(photoPlace.Latitude, photoPlace.Longitude, Number(lat), Number(lng));
+  if (distance > 500) {
+    return res.status(400).json({error: "the photo was taken too far from report"});
   }
   saveReport({text, lat, lng, photo: req.file.originalname});
   res.status(201).json({message: "report received"});
