@@ -1,6 +1,7 @@
 import {BrowserRouter, Routes, Route} from "react-router";
 import Signup from './Signup';
 import Login from './Login';
+import Report from './Report';
 
 function App() {
   return (
@@ -8,6 +9,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Signup />} />
         <Route path="login" element={<Login />} />
+        <Route path="report" element={<Report />} />
       </Routes>
     </BrowserRouter>
   );
