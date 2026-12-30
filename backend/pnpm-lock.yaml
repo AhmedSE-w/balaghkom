@@ -185,6 +185,9 @@ importers:
 
   .:
     dependencies:
+      exifreader:
+        specifier: ^4.60.1
+        version: 4.60.1
       express:
         specifier: ^5.3.0
         version: 5.3.0
@@ -193,6 +196,10 @@ importers:
         version: 2.5.0
 
 packages:
+
+  '@xmldom/xmldom@0.9.12':
+    resolution: {integrity: sha512-5AXjrcMClTryPe9LgZrygpB1lj7s0S9E0+W+AHaVKAVyHanafK86iPSvG5xHVSp/jC+VH1UXu0TAEmY279xH7A==}
+    engines: {node: '>=14.6'}
 
   accepts@2.0.0:
     resolution: {integrity: sha512-5cvg6CtKwfgdmVqY1WIiXKc3Q1bkRqGLi+2W/6ao+6Y7gu/RCwRuAhGEzh5B4KlszSuTLgZYuqFqo5bImjNKng==}
@@ -279,6 +286,10 @@ packages:
   etag@1.8.1:
     resolution: {integrity: sha512-aIL5Fx7mawVa300al2BnEE4iNvo1qETxLrPI/o05L7z6go7fCw1J6EQmbK4FmJ2AS7kgVF/KEZWufBfdClMcPg==}
     engines: {node: '>= 0.6'}
+
+  exifreader@4.60.1:
+    resolution: {integrity: sha512-SVVrSIUXUm+Zh1i2YWpgcXy8mczHCvTFxU01umA9eCufKNxk7bhPvMBEitPHhu5V9m8BU1oT9OiHC3pmopyIag==}
+    hasBin: true
 
   express@5.3.0:
     resolution: {integrity: sha512-qCqy1xSoaugxOD4IVHb1ZWdkvCF2W3aE2okKouWj8VwJ+ztskSiXoBnCSJqfKT+cVPJhuJqe9YLbY425+Zh00g==}
@@ -481,6 +492,9 @@ packages:
 
 snapshots:
 
+  '@xmldom/xmldom@0.9.12':
+    optional: true
+
   accepts@2.0.0:
     dependencies:
       mime-types: 3.0.2
@@ -553,6 +567,10 @@ snapshots:
   escape-html@1.0.3: {}
 
   etag@1.8.1: {}
+
+  exifreader@4.60.1:
+    optionalDependencies:
+      '@xmldom/xmldom': 0.9.12
 
   express@5.3.0:
     dependencies:
