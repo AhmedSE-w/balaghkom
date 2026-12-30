@@ -19,4 +19,11 @@ People can follow their report on our website until it is fixed.
 - Website: React
 
 ## Run it
-Steps will be added with the first code.
+Backend: in `backend`, run `pnpm install`, then `node src/server.js`
+
+Website: in `frontend`, run `pnpm install`, then `pnpm dev`
+
+Open http://localhost:5173
+
+## Test it
+In `backend`, run `pnpm test`. It runs all the tests.
