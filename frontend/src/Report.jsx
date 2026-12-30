@@ -51,7 +51,7 @@ function Report() {
       });
       const result = await res.json();
       setMessage(result.error || result.message);
-    } catch (error) {
+    } catch {
       setMessage("something went wrong, please try again");
     }
   };
