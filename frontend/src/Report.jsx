@@ -15,8 +15,24 @@ function Report() {
       () => setMessage("please allow your location")
     );
   };
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (!pin) {
+      setMessage("please add your location");
+      return;
+    }
+    const data = new FormData(event.target);
+    data.append("lat", pin.lat);
+    data.append("lng", pin.lng);
+    const res = await fetch("/api/reports", {
+      method: "POST",
+      body: data,
+    });
+    const result = await res.json();
+    setMessage(result.error || result.message);
+  };
   return (
-    <form>
+    <form onSubmit={handleSubmit}>
       <h1>Report a problem</h1>
       <input name="photo" type="file" accept="image/*" required />
       <textarea name="text" placeholder="What is the problem?" required />
