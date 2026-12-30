@@ -1,3 +1,4 @@
+import {Link} from "react-router";
 import {useState} from "react";
 function Signup() {
   const [message, setMessage] = useState("");
@@ -21,6 +22,7 @@ function Signup() {
       <input name="password" type="password" placeholder="Password" required />
       <button>Sign up</button>
       <p>{message}</p>
+      <p>Have an account? <Link to="/login">Log in</Link></p>
     </form>
   );
 }
