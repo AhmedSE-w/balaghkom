@@ -48,7 +48,7 @@ app.post("/reports", upload.single("photo"), (req, res) => {
   if (!req.file || !req.file.mimetype.startsWith("image/")) {
     return res.status(400).json({error: "photo is required"});
   }
-  if (!text) {
+  if (!text || !text.trim()) {
     return res.status(400).json({error: "text is required"});
   }
   const validLat = lat && Math.abs(Number(lat)) <= 90;
