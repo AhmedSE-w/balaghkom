@@ -29,7 +29,7 @@ app.post("/signup", async (req, res) => {
   }
   const passwordHash = await hashPassword(password);
   users.push({name, phone, email, passwordHash});
-  console.log("new user:", {name, phone, passwordHash});
+  console.log("new user:", {name, phone});
   res.status(201).json({message: "account created"});
 });
 
