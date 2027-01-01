@@ -19,7 +19,12 @@ People can follow their report on our website until it is fixed.
 - Website: React
 
 ## Run it
-Backend: Open Docker Desktop, then run `docker compose up --build` in the main folder. To check it, open http://localhost:3000/health
+Backend:
+1. Copy `.env.example` and name the copy `.env`. Change `change_me` to your own password in both places (letters and numbers only)
+2. Open Docker Desktop, then run `docker compose up -d --build` in the main folder
+3. In `backend`, run `pnpm install`, then `pnpm run migrate` to create the tables
+
+To check it, open http://localhost:3000/health
 
 Website: in `frontend`, run `pnpm install`, then `pnpm dev`
 
