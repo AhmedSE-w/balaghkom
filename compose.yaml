@@ -3,3 +3,14 @@ services:
     build: ./backend
     ports:
       - "3000:3000"
+  db:
+    image: postgis/postgis:17-3.5
+    env_file: .env
+    ports:
+      - "5434:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+volumes:
+  db-data:
+  
